@@ -1,0 +1,396 @@
+{
+ "url": "https://nile.trongrid.io/wallet/broadcasttransaction",
+ "recordedAt": "2026-12-24T19:33:51.907Z",
+ "cases": {
+  "notSigned": {
+   "transaction": {
+    "visible": false,
+    "txID": "baa5a7fc1d6ac111d3632213ff9c690eecb65e168edec689c59e60d0c3202c38",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e40d885b0ccaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180170f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 1
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798140855000,
+     "timestamp": 1798140795000
+    }
+   },
+   "answers": [
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a206d69737320736967206f7220636f6e7472616374",
+     "txid": "baa5a7fc1d6ac111d3632213ff9c690eecb65e168edec689c59e60d0c3202c38",
+     "text": "Validate signature error: miss sig or contract"
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a206d69737320736967206f7220636f6e7472616374",
+     "txid": "baa5a7fc1d6ac111d3632213ff9c690eecb65e168edec689c59e60d0c3202c38",
+     "text": "Validate signature error: miss sig or contract"
+    },
+    {
+     "code": "DUP_TRANSACTION_ERROR",
+     "message": "5472616e73616374696f6e20616c7265616479206578697374732e",
+     "txid": "baa5a7fc1d6ac111d3632213ff9c690eecb65e168edec689c59e60d0c3202c38",
+     "text": "Transaction already exists."
+    }
+   ]
+  },
+  "expired": {
+   "transaction": {
+    "visible": false,
+    "txID": "d718dc6a43cd6dccf408e36818a7ef23943d04a6781c25e0ec96147811167db9",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e4098dca8ccaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180270b887a5ccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 2
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798140735000,
+     "timestamp": 1798140675000
+    },
+    "signature": [
+     "d55b3b5dc9a6b109e93e54e5eaf0195c2d26d1906c69f9a850f8fbb381611aa97ef8b9ef24bc53e8ff3e57b4fc46ffa8a8f272396d8423021dd9ab4efb1e50501B"
+    ]
+   },
+   "answers": [
+    {
+     "code": "TRANSACTION_EXPIRATION_ERROR",
+     "message": "5472616e73616374696f6e2065787069726564",
+     "txid": "d718dc6a43cd6dccf408e36818a7ef23943d04a6781c25e0ec96147811167db9",
+     "text": "Transaction expired"
+    },
+    {
+     "code": "TRANSACTION_EXPIRATION_ERROR",
+     "message": "5472616e73616374696f6e2065787069726564",
+     "txid": "d718dc6a43cd6dccf408e36818a7ef23943d04a6781c25e0ec96147811167db9",
+     "text": "Transaction expired"
+    },
+    {
+     "code": "DUP_TRANSACTION_ERROR",
+     "message": "5472616e73616374696f6e20616c7265616479206578697374732e",
+     "txid": "d718dc6a43cd6dccf408e36818a7ef23943d04a6781c25e0ec96147811167db9",
+     "text": "Transaction already exists."
+    }
+   ]
+  },
+  "farExpiration": {
+   "transaction": {
+    "visible": false,
+    "txID": "d1d1c66498e9e5a6ec7c1c3844d684d5360a17b4813e86964828daeb378002c9",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e40f8a0df9eab345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180370f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 3
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798313595000,
+     "timestamp": 1798140795000
+    },
+    "signature": [
+     "79b0a1f80e99bda8f3c015fac7d205766d0b3ea992491d1a172dc341f783cc3706a999648b52d741adeb4842e01efbf4b116da2266c825bb56dceab3ddcc32721C"
+    ]
+   },
+   "answers": [
+    {
+     "code": "TRANSACTION_EXPIRATION_ERROR",
+     "message": "5472616e73616374696f6e2065787069726564",
+     "txid": "d1d1c66498e9e5a6ec7c1c3844d684d5360a17b4813e86964828daeb378002c9",
+     "text": "Transaction expired"
+    },
+    {
+     "code": "TRANSACTION_EXPIRATION_ERROR",
+     "message": "5472616e73616374696f6e2065787069726564",
+     "txid": "d1d1c66498e9e5a6ec7c1c3844d684d5360a17b4813e86964828daeb378002c9",
+     "text": "Transaction expired"
+    },
+    {
+     "code": "TRANSACTION_EXPIRATION_ERROR",
+     "message": "5472616e73616374696f6e2065787069726564",
+     "txid": "d1d1c66498e9e5a6ec7c1c3844d684d5360a17b4813e86964828daeb378002c9",
+     "text": "Transaction expired"
+    }
+   ]
+  },
+  "wrongReferenceBlock": {
+   "transaction": {
+    "visible": false,
+    "txID": "7a61cfdc260048e5fd99d2cc65b2685c79c94fde556c7fcae10ea38e73e50b39",
+    "raw_data_hex": "0a020ed42208001122334455667740d885b0ccaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180470f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 4
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "0011223344556677",
+     "expiration": 1798140855000,
+     "timestamp": 1798140795000
+    },
+    "signature": [
+     "eac4e7def651728ed85c3e2b377148ce4a8402a65b67a3826de8a170884733b81f2da9cdd27e628089cf1696d5f32b6a77d32b649381f311b837a354522e56db1C"
+    ]
+   },
+   "answers": [
+    {
+     "code": "TAPOS_ERROR",
+     "message": "5461706f7320636865636b206572726f722e",
+     "txid": "7a61cfdc260048e5fd99d2cc65b2685c79c94fde556c7fcae10ea38e73e50b39",
+     "text": "Tapos check error."
+    },
+    {
+     "code": "DUP_TRANSACTION_ERROR",
+     "message": "5472616e73616374696f6e20616c7265616479206578697374732e",
+     "txid": "7a61cfdc260048e5fd99d2cc65b2685c79c94fde556c7fcae10ea38e73e50b39",
+     "text": "Transaction already exists."
+    },
+    {
+     "code": "DUP_TRANSACTION_ERROR",
+     "message": "5472616e73616374696f6e20616c7265616479206578697374732e",
+     "txid": "7a61cfdc260048e5fd99d2cc65b2685c79c94fde556c7fcae10ea38e73e50b39",
+     "text": "Transaction already exists."
+    }
+   ]
+  },
+  "shortSignature": {
+   "transaction": {
+    "visible": false,
+    "txID": "b89d703953e6f169796e76db6bab192b7607074222d0cf1dcdbbd1ba16fa2c8e",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e40d885b0ccaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180570f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 5
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798140855000,
+     "timestamp": 1798140795000
+    },
+    "signature": [
+     "dc653b2d1b26c30fd817425a6c3c0cfcfb6e32f9aaf155b1f5d862fb89207b5d45c894350793c28e09d84fafbc2dc4cc02b7"
+    ]
+   },
+   "answers": [
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a205369676e61747572652073697a65206973203530",
+     "txid": "b89d703953e6f169796e76db6bab192b7607074222d0cf1dcdbbd1ba16fa2c8e",
+     "text": "Validate signature error: Signature size is 50"
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a205369676e61747572652073697a65206973203530",
+     "txid": "b89d703953e6f169796e76db6bab192b7607074222d0cf1dcdbbd1ba16fa2c8e",
+     "text": "Validate signature error: Signature size is 50"
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a205369676e61747572652073697a65206973203530",
+     "txid": "b89d703953e6f169796e76db6bab192b7607074222d0cf1dcdbbd1ba16fa2c8e",
+     "text": "Validate signature error: Signature size is 50"
+    }
+   ]
+  },
+  "twoSignatures": {
+   "transaction": {
+    "visible": false,
+    "txID": "086fbaef6840769b58113e9f523637d37c33e59d0db480e280110aeeef4ff49c",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e40d885b0ccaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180670f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 6
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798140855000,
+     "timestamp": 1798140795000
+    },
+    "signature": [
+     "2db5e9e308552cbe6b7583611421f5ef343979ef3f8e95d76fec4ce683828c0c74f3a27a5e3107852aaaf4f408383c6b62a0890b335376f8891e305585f277571C",
+     "2db5e9e308552cbe6b7583611421f5ef343979ef3f8e95d76fec4ce683828c0c74f3a27a5e3107852aaaf4f408383c6b62a0890b335376f8891e305585f277571C"
+    ]
+   },
+   "answers": [
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a205369676e617475726520636f756e7420322065786365656473207065726d697373696f6e206b657920636f756e742031",
+     "txid": "086fbaef6840769b58113e9f523637d37c33e59d0db480e280110aeeef4ff49c",
+     "text": "Validate signature error: Signature count 2 exceeds permission key count 1"
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a205369676e617475726520636f756e7420322065786365656473207065726d697373696f6e206b657920636f756e742031",
+     "txid": "086fbaef6840769b58113e9f523637d37c33e59d0db480e280110aeeef4ff49c",
+     "text": "Validate signature error: Signature count 2 exceeds permission key count 1"
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a205369676e617475726520636f756e7420322065786365656473207065726d697373696f6e206b657920636f756e742031",
+     "txid": "086fbaef6840769b58113e9f523637d37c33e59d0db480e280110aeeef4ff49c",
+     "text": "Validate signature error: Signature count 2 exceeds permission key count 1"
+    }
+   ]
+  },
+  "wrongKey": {
+   "transaction": {
+    "visible": false,
+    "txID": "3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e40d885b0ccaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da180770f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 7
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798140855000,
+     "timestamp": 1798140795000
+    },
+    "signature": [
+     "3fe804221df913629fe772698a6747b157ae8b4546286a0697874929a3b2f17762506e725c2f8566d2ffdbed7f9cbff4b690cea22371b574dc52d50c93275eaa1C"
+    ]
+   },
+   "answers": [
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a2033666538643239303361303133343661323462636661663762666663623334643630616632663862393561323430303737313432633331396364313264396436206973207369676e65642062792054506a6a764d776a506f44433332563264474459546b4c483445354c4174425a364320627574206974206973206e6f7420636f6e7461696e6564206f66207065726d697373696f6e2e",
+     "txid": "3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6",
+     "text": "Validate signature error: 3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6 is signed by TPjjvMwjPoDC32V2dGDYTkLH4E5LAtBZ6C but it is not contained of permission."
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a2033666538643239303361303133343661323462636661663762666663623334643630616632663862393561323430303737313432633331396364313264396436206973207369676e65642062792054506a6a764d776a506f44433332563264474459546b4c483445354c4174425a364320627574206974206973206e6f7420636f6e7461696e6564206f66207065726d697373696f6e2e",
+     "txid": "3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6",
+     "text": "Validate signature error: 3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6 is signed by TPjjvMwjPoDC32V2dGDYTkLH4E5LAtBZ6C but it is not contained of permission."
+    },
+    {
+     "code": "SIGERROR",
+     "message": "56616c6964617465207369676e6174757265206572726f723a2033666538643239303361303133343661323462636661663762666663623334643630616632663862393561323430303737313432633331396364313264396436206973207369676e65642062792054506a6a764d776a506f44433332563264474459546b4c483445354c4174425a364320627574206974206973206e6f7420636f6e7461696e6564206f66207065726d697373696f6e2e",
+     "txid": "3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6",
+     "text": "Validate signature error: 3fe8d2903a01346a24bcfaf7bffcb34d60af2f8b95a240077142c319cd12d9d6 is signed by TPjjvMwjPoDC32V2dGDYTkLH4E5LAtBZ6C but it is not contained of permission."
+    }
+   ]
+  },
+  "tooMuchMoney": {
+   "transaction": {
+    "visible": false,
+    "txID": "88d56af9abaad39a17e8c9239b52a629e808e0ef8249804a768c6887ccdc5ba5",
+    "raw_data_hex": "0a020ed42208b1a094a44921706e40d885b0ccaa345a6c080112680a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412370a1541e2e1a54926527fbb4e4420de4c6bab82beaee24d1215410c96c0e10bb5e7e7edacf82ad00e3d60790351da188080d0b1d2fe9a0e70f8b0acccaa34",
+    "raw_data": {
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "to_address": "410c96c0e10bb5e7e7edacf82ad00e3d60790351da",
+         "owner_address": "41e2e1a54926527fbb4e4420de4c6bab82beaee24d",
+         "amount": 8000000000000000
+        },
+        "type_url": "type.googleapis.com/protocol.TransferContract"
+       },
+       "type": "TransferContract"
+      }
+     ],
+     "ref_block_bytes": "0ed4",
+     "ref_block_hash": "b1a094a44921706e",
+     "expiration": 1798140855000,
+     "timestamp": 1798140795000
+    },
+    "signature": [
+     "270d495eea21d352dcf00b491e1ca49d022ac6272f7cc17c34ef8683aedec59367c126ed011c72da5ec8b8c0bc1acd91c904ae9d017759053d76824cff6e5b791B"
+    ]
+   },
+   "answers": [
+    {
+     "code": "CONTRACT_VALIDATE_ERROR",
+     "message": "436f6e74726163742076616c6964617465206572726f72203a2056616c6964617465205472616e73666572436f6e7472616374206572726f722c2062616c616e6365206973206e6f742073756666696369656e742e",
+     "txid": "88d56af9abaad39a17e8c9239b52a629e808e0ef8249804a768c6887ccdc5ba5",
+     "text": "Contract validate error : Validate TransferContract error, balance is not sufficient."
+    },
+    {
+     "code": "CONTRACT_VALIDATE_ERROR",
+     "message": "436f6e74726163742076616c6964617465206572726f72203a2056616c6964617465205472616e73666572436f6e7472616374206572726f722c2062616c616e6365206973206e6f742073756666696369656e742e",
+     "txid": "88d56af9abaad39a17e8c9239b52a629e808e0ef8249804a768c6887ccdc5ba5",
+     "text": "Contract validate error : Validate TransferContract error, balance is not sufficient."
+    },
+    {
+     "code": "DUP_TRANSACTION_ERROR",
+     "message": "5472616e73616374696f6e20616c7265616479206578697374732e",
+     "txid": "88d56af9abaad39a17e8c9239b52a629e808e0ef8249804a768c6887ccdc5ba5",
+     "text": "Transaction already exists."
+    }
+   ]
+  }
+ }
+}

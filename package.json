@@ -1,0 +1,71 @@
+{
+  "name": "tron-mock-node",
+  "version": "0.1.0",
+  "description": "Mock TRON node for tests. Make a USDT or TRX payment time out, get lost, expire, revert or run OUT_OF_ENERGY on demand. Works with TronWeb, tronpy and any HTTP client. No testnet, no faucet.",
+  "keywords": [
+    "tron",
+    "trongrid",
+    "tronweb",
+    "tronpy",
+    "mock",
+    "mock-server",
+    "test",
+    "testing",
+    "unit-test",
+    "jest",
+    "vitest",
+    "usdt",
+    "trc20",
+    "testnet",
+    "nile",
+    "faucet",
+    "out-of-energy",
+    "fault-injection",
+    "local-node",
+    "simulator"
+  ],
+  "license": "MIT",
+  "author": "Tronergy <tronergy.io@gmail.com> (https://docs.tronergy.io)",
+  "homepage": "https://github.com/Tronergy/tron-mock-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tronergy/tron-mock-node.git"
+  },
+  "bugs": "https://github.com/Tronergy/tron-mock-node/issues",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tron-mock-node": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:python": "npm run build && python3 test/tronpy_check.py",
+    "test:live": "npm run build && node scripts/compare-live.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.8",
+    "@noble/hashes": "^1.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tronweb": "^6.5.3",
+    "typescript": "^7.1.2"
+  }
+}
