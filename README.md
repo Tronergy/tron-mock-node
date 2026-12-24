@@ -5,14 +5,14 @@ Your code sends USDT on TRON. What does it do when the broadcast times out, but 
 Nile and Shasta cannot give you these cases when a test needs them, and they need a faucet. This mock TRON node can. It runs on your machine, answers the HTTP calls that USDT and TRX payments need, and works with TronWeb, tronpy and any other HTTP client. No API key, no faucet, no Docker.
 
 ```sh
-npm install --save-dev tron-mock-node
+npm install --save-dev https://github.com/Tronergy/tron-mock-node/releases/download/v0.1.0/tron-mock-node-0.1.0.tgz
 ```
 
 Node.js 20 or newer (tronweb 6.5.3 itself asks for 22.24 or newer). It works with `import` and `require`, so also with Jest.
 
 ## Example: the broadcast times out, but the payment goes through
 
-Save as `pay.test.mjs`, run `npm install --save-dev tronweb tron-mock-node`, then `node --test pay.test.mjs`.
+Save as `pay.test.mjs`, install `tronweb` and this package, then `node --test pay.test.mjs`.
 
 ```js
 import assert from 'node:assert/strict'
@@ -71,7 +71,7 @@ The mock uses the mainnet address of USDT, so the code under test needs no chang
 Start the server, and control it with POST requests:
 
 ```sh
-npx tron-mock-node --port 9090
+npx https://github.com/Tronergy/tron-mock-node/releases/download/v0.1.0/tron-mock-node-0.1.0.tgz --port 9090
 ```
 
 ```python
@@ -107,7 +107,7 @@ print(client.get_contract(USDT).functions.balanceOf(SHOP))                # 2550
 | `POST /__mock/reset` | `{}`, or new `accounts` and `now`. They stay for the next reset |
 | `GET /__mock/requests` | |
 
-`npx tron-mock-node --help` lists the options.
+After the install, `npx tron-mock-node --help` lists the options.
 
 **tronpy and time:** tronpy takes the time of a new transaction from your computer, and the clock of the mock stands still. So call `reset` before each test, and leave `now` and `time` alone when tronpy builds the transaction.
 
