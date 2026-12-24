@@ -207,3 +207,44 @@ test('the clock moves only when the test moves it', async (context) => {
   assert.throws(() => node.mine(0), RangeError)
   assert.throws(() => node.mine(1, { skipSlots: -1 }), RangeError)
 })
+
+test('addTransfer: impossible orders are errors, not a surprise on the chain', async (context) => {
+  const { node } = await setup(context)
+  const order = { token: 'USDT', from: CAROL.address, to: BOB.address }
+  assert.throws(() => node.addTransfer({ ...order, amount: '9'.repeat(80) }), /at most 1000000000000 USDT/)
+  assert.throws(() => node.addTransfer({ ...order, amount: '1', to: 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb' }), /can only be REVERT/)
+  assert.throws(() => node.reset({ accounts: { [BOB.address]: { usdt: '9'.repeat(80) } } }), /at most/)
+})
+
+test('addTransfer while the node lags more than a minute: the transfer still gets into a block', async (context) => {
+  const { node, info } = await setup(context)
+  node.mine(10)
+  node.lag(30)
+  const { txid } = node.addTransfer({ token: 'USDT', from: CAROL.address, to: BOB.address, amount: '5' })
+  node.lag(0)
+  node.mine()
+  assert.equal((await info(txid)).blockNumber, 31)
+})
+
+test('a thousand waiting transfers do not slow down addTransfer', async (context) => {
+  const { node } = await setup(context)
+  const start = performance.now()
+  for (let index = 0; index < 1000; index++) node.addTransfer({ token: 'USDT', from: CAROL.address, to: BOB.address, amount: '1' })
+  assert.ok(performance.now() - start < 3000)
+})
+
+test('too big transactions are refused', async (context) => {
+  const { tronWeb, ask, send, transaction } = await setup(context)
+  const build = async (to, bytes) => {
+    const plain = await tronWeb.transactionBuilder.sendTrx(to, 1, ALICE.address)
+    return tronWeb.trx.sign(await tronWeb.transactionBuilder.addUpdateData(plain, 'x'.repeat(bytes), 'utf8'))
+  }
+  const huge = await build(BOB.address, 512_000)
+  const [code, text] = refusal(await send(huge))
+  assert.equal(code, 'TOO_BIG_TRANSACTION_ERROR')
+  assert.match(text, /^Too big transaction with result, .* maxTxSize 512000$/)
+  assert.deepEqual(await transaction(huge.txID), {})
+  assert.match(refusal(await send(await build(CAROL.address, 1000)))[1], /^Too big new account transaction, .* maxTxSize 1000$/)
+  assert.equal((await send(await build(BOB.address, 1000))).result, true)
+  assert.ok(await ask('wallet/getnowblock'))
+})

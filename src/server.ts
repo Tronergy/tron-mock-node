@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net'
 import { broadcast, BROADCAST, NodeError, NotSupported, parseTransaction, PATHS, printRefusal, read } from './api'
 import { Chain, emptyAccount, Refusal, type State } from './chain'
 import { toHexAddress } from './codec'
-import { USDT_ADDRESS } from './usdt'
+import { USDT_ADDRESS, ZERO_ADDRESS } from './usdt'
 
 export interface AccountOptions {
   /** TRX as a decimal text, for example '12.5'. An account without `trx`, `energy` or `bandwidth` is not activated. */
@@ -24,7 +24,7 @@ export interface MockNodeOptions {
   /** Time of the newest block in milliseconds. Default: the time of the start. */
   now?: number
   accounts?: Record<string, AccountOptions>
-  /** Default true, as on TronGrid: a transaction ID that was sent before gets DUP_TRANSACTION_ERROR, also when it was refused. */
+  /** Default true, as seen on nile.trongrid.io: a transaction ID that was sent before gets DUP_TRANSACTION_ERROR, also when it was refused. */
   txIdCache?: boolean
 }
 
@@ -83,7 +83,16 @@ export interface MockNode {
 }
 
 type Json = Record<string, unknown>
-const MAX_BODY = 1024 * 1024
+const CONTROL_FIELDS: Record<string, string[]> = {
+  mine: ['count', 'skipSlots'],
+  solidify: ['blockNumber'],
+  time: ['ms'],
+  lag: ['blocks'],
+  transfer: ['token', 'from', 'to', 'amount', 'result'],
+  fault: ['path', 'type', 'times'],
+  reset: ['now', 'accounts'],
+}
+const MAX_BODY = 4 * 1024 * 1024
 const ONE_DAY = 24 * 60 * 60 * 1000
 
 // Real text of api.trongrid.io on 2026-12-24.
@@ -95,6 +104,21 @@ function units(amount: unknown, name: string): bigint {
   const match = typeof amount === 'string' && /^(\d+)(?:\.(\d{1,6}))?$/.exec(amount)
   if (!match) throw new TypeError(`${name}: give a decimal text with at most 6 decimals, for example '12.5'`)
   return BigInt(match[1]! + (match[2] ?? '').padEnd(6, '0'))
+}
+
+// More than exists, and small enough that no balance can pass the uint256 of the contract.
+const MAX_USDT = 1_000_000_000_000n
+
+function usdtUnits(amount: unknown, name: string): bigint {
+  const value = units(amount, name)
+  if (value > MAX_USDT * 1_000_000n) throw new RangeError(`${name}: at most ${MAX_USDT} USDT`)
+  return value
+}
+
+/** A typing error in a name must not pass without a word. */
+function onlyKnown(object: object, known: readonly string[], place: string): void {
+  const unknown = Object.keys(object).find((name) => !known.includes(name))
+  if (unknown !== undefined) throw new TypeError(`${place}: unknown field ${unknown}. It takes: ${known.join(', ') || 'nothing'}`)
 }
 
 function trxUnits(amount: unknown, name: string): bigint {
@@ -116,9 +140,11 @@ function hexAddress(address: unknown, name: string): string {
 
 function startState(accounts: Record<string, AccountOptions>, now: number): State {
   const state: State = { accounts: new Map([[USDT_ADDRESS, { ...emptyAccount(now), contract: true }]]), usdt: new Map() }
-  for (const [address, { trx, usdt, energy, bandwidth }] of Object.entries(accounts)) {
+  for (const [address, account] of Object.entries(accounts)) {
+    onlyKnown(account, ['trx', 'usdt', 'energy', 'bandwidth'], `account ${address}`)
+    const { trx, usdt, energy, bandwidth } = account
     const hex = hexAddress(address, 'accounts')
-    if (usdt !== undefined) state.usdt.set(hex, units(usdt, 'usdt'))
+    if (usdt !== undefined) state.usdt.set(hex, usdtUnits(usdt, 'usdt'))
     if (trx === undefined && energy === undefined && bandwidth === undefined) continue
     state.accounts.set(hex, {
       ...emptyAccount(now),
@@ -130,9 +156,8 @@ function startState(accounts: Record<string, AccountOptions>, now: number): Stat
   return state
 }
 
-function normalizePath(path: string): string {
-  return path.replace(/^\/+|\/+$/g, '')
-}
+/** Real nodes take //wallet/getblock, but not wallet/getblock/. */
+const normalizePath = (path: string): string => path.replace(/^\/+/, '')
 
 async function readBody(request: IncomingMessage): Promise<string> {
   const chunks: Buffer[] = []
@@ -145,8 +170,11 @@ async function readBody(request: IncomingMessage): Promise<string> {
   return Buffer.concat(chunks).toString('utf8')
 }
 
+/** In a query everything is text. */
+const QUERY_NUMBERS = new Set(['num', 'amount', 'fee_limit', 'call_value', 'Permission_id'])
+
 function parseBody(text: string, query: URLSearchParams): Json {
-  if (text.trim() === '') return Object.fromEntries(query)
+  if (text.trim() === '') return Object.fromEntries([...query].map(([name, value]) => [name, QUERY_NUMBERS.has(name) && /^-?\d+$/.test(value) ? Number(value) : value]))
   let body: unknown
   try {
     body = JSON.parse(text)
@@ -185,8 +213,9 @@ export async function startMockNode(options: MockNodeOptions = {}): Promise<Mock
       if (!['SUCCESS', 'REVERT', 'OUT_OF_ENERGY'].includes(result)) throw new TypeError("addTransfer: result is 'SUCCESS', 'REVERT' or 'OUT_OF_ENERGY'")
       if (token === 'TRX' && result !== 'SUCCESS') throw new TypeError(`addTransfer: a TRX transfer runs no contract, so it cannot end with ${result}`)
       const [owner, target] = [hexAddress(from, 'from'), hexAddress(to, 'to')]
-      const value = token === 'TRX' ? trxUnits(amount, 'amount') : units(amount, 'amount')
+      const value = token === 'TRX' ? trxUnits(amount, 'amount') : usdtUnits(amount, 'amount')
       if (token === 'TRX' && (value === 0n || owner === target)) throw new RangeError('addTransfer: a TRX transfer needs an amount above 0 and two different addresses')
+      if (target === ZERO_ADDRESS && result !== 'REVERT') throw new RangeError('addTransfer: USDT refuses transfers to the zero address, so the result can only be REVERT')
       return { txid: chain.addTransfer(token, owner, target, value, result).id }
     },
     fault(path: string, { type, times = 1 }: Fault): void {
@@ -237,6 +266,7 @@ export async function startMockNode(options: MockNodeOptions = {}): Promise<Mock
     if (method === 'GET' && action === 'requests') return { status: 200, answer: requests }
     if (method !== 'POST') return { status: 405, answer: { Error: 'Use POST, or GET /__mock/requests' } }
     try {
+      if (Object.hasOwn(CONTROL_FIELDS, action)) onlyKnown(body, CONTROL_FIELDS[action]!, action)
       const actions: Record<string, () => unknown> = {
         mine: () => control.mine(body.count as number | undefined, { skipSlots: body.skipSlots as number | undefined }),
         solidify: () => control.solidify(body.blockNumber as number | undefined),
@@ -255,14 +285,14 @@ export async function startMockNode(options: MockNodeOptions = {}): Promise<Mock
 
   async function handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
     const method = request.method ?? 'GET'
-    const url = new URL(request.url ?? '/', 'http://mock')
-    const path = normalizePath(url.pathname)
+    const [pathname = '', ...query] = (request.url ?? '/').split('?')
+    const path = normalizePath(pathname)
     const record: RecordedRequest = { method, path, body: {}, status: null }
     const isControl = path.startsWith('__mock/')
     if (!isControl) requests.push(record)
     let reply: { status: number; answer: unknown } | undefined
     try {
-      const body = parseBody(await readBody(request), url.searchParams)
+      const body = parseBody(await readBody(request), new URLSearchParams(query.join('?')))
       record.body = body
       if (isControl) {
         reply = answerControl(method, path.slice('__mock/'.length), body)

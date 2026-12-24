@@ -1,5 +1,5 @@
 import {
-  checkTrxTransfer, FREE_BANDWIDTH, makeTransaction, Refusal, signatureProblem,
+  checkTrxTransfer, FREE_BANDWIDTH, INVALID_SIGNATURE, makeTransaction, Refusal, signatureProblem,
   type Block, type Chain, type Outcome, type Transaction, type View,
 } from './chain'
 import { functionSelector, isHex, toBase58, toHexAddress, type Contract, type RawTransaction } from './codec'
@@ -27,29 +27,41 @@ function compact(object: Json): Json {
   return Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined && value !== 0 && value !== '' && value !== false))
 }
 
+const NOT_A_NUMBER = (value: unknown): NodeError => new NodeError(`Couldn't parse integer: For input string: "${typeof value === 'string' ? `"${value}"` : String(value)}"`)
+
+/** A number field. Real nodes refuse a number in quotes here, so a client that sends "7" has a bug that must show. */
 function integer(params: Json, name: string): number {
   const value = params[name] ?? 0
-  if (typeof value !== 'number' && !(typeof value === 'string' && /^-?\d+$/.test(value))) throw new NodeError(`invalid key [${name}]: expect a 64-bit integer`)
-  if (typeof value === 'number' && !Number.isInteger(value)) throw new NodeError(`invalid key [${name}]: expect a 64-bit integer`)
-  const number = Number(value)
-  if (!Number.isSafeInteger(number)) throw new NotSupported(`${name} is larger than ${MAX_SAFE}, the largest integer this mock can keep exact`)
-  return number
+  if (typeof value !== 'number' || !Number.isInteger(value)) throw NOT_A_NUMBER(value)
+  if (!Number.isSafeInteger(value)) throw new NotSupported(`${name} is larger than ${MAX_SAFE}, the largest integer this mock can keep exact`)
+  return value
 }
 
-function hexValue(params: Json, name: string): string {
-  const value = params[name] ?? ''
-  if (!isHex(value)) throw new NodeError('INVALID hex String')
-  return value.toLowerCase()
+/** The few fields where real nodes also take a number in quotes: fee_limit and Permission_id of the calls that build a transaction. */
+function quotedInteger(params: Json, name: string): number {
+  const value = params[name]
+  if (typeof value !== 'string') return integer(params, name)
+  if (!/^-?\d+$/.test(value)) throw new NodeError(`invalid key [${name}]: expect a 64-bit integer`)
+  return integer({ [name]: Number(value) }, name)
 }
+
+/** java-tron ByteArray.fromHexString: 0x in front is fine, and an odd number of digits gets a 0 in front. */
+function parseHex(value: unknown): string {
+  const digits = typeof value === 'string' ? value.replace(/^0x/i, '') : value
+  const even = typeof digits === 'string' && digits.length % 2 === 1 ? `0${digits}` : digits
+  if (!isHex(even)) throw new NodeError('INVALID hex String')
+  return even.toLowerCase()
+}
+
+const hexValue = (params: Json, name: string): string => parseHex(params[name] ?? '')
 
 /** Hex address, or '' when the field is missing. With visible=true java-tron takes only base58. */
 function address(params: Json, name: string, visible: boolean, message: string): string {
   const value = params[name]
   if (value === undefined || value === '') return ''
-  const hex = toHexAddress(value)
-  if (!hex || visible !== (typeof value === 'string' && value.startsWith('T'))) {
-    throw new NodeError(visible ? `invalid address for field: protocol.${message}.${name}` : 'INVALID hex String')
-  }
+  if (!visible) return parseHex(value)
+  const hex = typeof value === 'string' && value.startsWith('T') ? toHexAddress(value) : undefined
+  if (!hex) throw new NodeError(`invalid address for field: protocol.${message}.${name}`)
   return hex
 }
 
@@ -152,14 +164,13 @@ function getAccount({ view, params, visible }: Call): Json {
   const account = view.state.accounts.get(hex)
   if (!account) return {}
   const shown = showAddress(hex, visible)
-  if (account.contract) return compact({ address: shown, type: 'Contract', balance: account.balance, create_time: account.createdAt })
   return {
-    ...compact({ address: shown, balance: account.balance, create_time: account.createdAt, net_usage: account.netUsed, free_net_usage: account.freeNetUsed }),
+    ...(account.contract && { account_name: 'TetherToken', type: 'Contract' }),
+    ...compact({ address: shown, balance: account.balance, create_time: account.contract ? 0 : account.createdAt, net_usage: account.netUsed, free_net_usage: account.freeNetUsed }),
     net_window_size: 28800000,
     net_window_optimized: true,
     account_resource: { ...compact({ energy_usage: account.energyUsed }), energy_window_size: 28800000, energy_window_optimized: true },
-    owner_permission: permissionOf(shown, 0),
-    active_permission: [permissionOf(shown, 2)],
+    ...(!account.contract && { owner_permission: permissionOf(shown, 0), active_permission: [permissionOf(shown, 2)] }),
     frozenV2: [{}, { type: 'ENERGY' }, { type: 'TRON_POWER' }],
     asset_optimized: true,
   }
@@ -224,7 +235,7 @@ function createTransaction({ chain, view, params, visible }: Call): Json {
     target: address(params, 'to_address', visible, 'TransferContract'),
     amount: integer(params, 'amount'),
     data: '',
-    permissionId: integer(params, 'Permission_id'),
+    permissionId: quotedInteger(params, 'Permission_id'),
   }
   try {
     checkTrxTransfer(view.state, contract)
@@ -241,7 +252,7 @@ function trigger(call: Call, simulate: boolean): Json {
   try {
     return runTrigger(call, simulate)
   } catch (error) {
-    if (error instanceof NodeError) return { result: { code: 'OTHER_ERROR', message: showMessage(error.message, call.visible) } }
+    if (error instanceof NodeError) return { result: { code: 'OTHER_ERROR', message: showMessage(error.message.replaceAll('"', "'"), call.visible) } }
     throw error
   }
 }
@@ -253,16 +264,22 @@ function runTrigger({ chain, view, params, visible }: Call, simulate: boolean): 
   const owner = address(params, 'owner_address', visible, 'TriggerSmartContract')
   const target = address(params, 'contract_address', visible, 'TriggerSmartContract')
   if (target !== USDT_ADDRESS) throw new NotSupported('This mock knows one contract: USDT, TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t. To run other contracts use tronbox/tre.')
+  if (!toHexAddress(owner)) throw new NotSupported('owner_address is not a TRON address.')
   for (const name of ['call_value', 'call_token_value', 'token_id']) {
     if (integer(params, name) !== 0) throw new NotSupported(`This mock does not support ${name}.`)
   }
-  const data = params.function_selector ? functionSelector(String(params.function_selector)) + hexValue(params, 'parameter') : hexValue(params, 'data')
-  const contract: Contract = { type: 'TriggerSmartContract', owner, target, amount: 0, data, permissionId: integer(params, 'Permission_id') }
+  const parameter = params.parameter ?? ''
+  if (params.function_selector && (typeof parameter !== 'string' || !/^[0-9a-f]*$/i.test(parameter))) {
+    throw new NodeError('exception decoding Hex string: invalid characters encountered in Hex string')
+  }
+  const data = params.function_selector ? parseHex(functionSelector(String(params.function_selector)) + parameter) : hexValue(params, 'data')
+  const contract: Contract = { type: 'TriggerSmartContract', owner, target, amount: 0, data, permissionId: quotedInteger(params, 'Permission_id') }
+  const feeLimit = quotedInteger(params, 'fee_limit')
 
   if (data.startsWith(BALANCE_OF) && data.length === 72) {
     const balance = view.state.usdt.get('41' + data.slice(32)) ?? 0n
     return {
-      transaction: { ...printTransaction(chain.draft(contract, integer(params, 'fee_limit')), visible, {}), visible },
+      transaction: { ...printTransaction(chain.draft(contract, feeLimit), visible, {}), visible },
       constant_result: [word(balance)],
       result: { result: true },
       energy_used: BALANCE_OF_ENERGY.total,
@@ -270,12 +287,12 @@ function runTrigger({ chain, view, params, visible }: Call, simulate: boolean): 
     }
   }
   const call = decodeTransfer(data)
-  if (!call) throw new NotSupported(`This mock knows two USDT methods: transfer(address,uint256) and balanceOf(address). This call has the selector ${data.slice(0, 8) || '(none)'}.`)
-  if (!simulate) return { transaction: { ...printTransaction(chain.draft(contract, integer(params, 'fee_limit')), visible), visible }, result: { result: true } }
+  if (!call) throw new NotSupported(`This mock knows two USDT methods, with complete parameters: transfer(address,uint256) and balanceOf(address). This call has the data ${data.slice(0, 200) || '(none)'}.`)
+  if (!simulate) return { transaction: { ...printTransaction(chain.draft(contract, feeLimit), visible), visible }, result: { result: true } }
 
   const { reverts, energy } = transferEnergy(call, view.state.usdt.get(owner) ?? 0n, view.state.usdt.get(call.to) ?? 0n)
   return {
-    transaction: { ...printTransaction(chain.draft(contract, integer(params, 'fee_limit')), visible, reverts ? { ret: 'FAILED', contractRet: 'REVERT' } : {}), visible },
+    transaction: { ...printTransaction(chain.draft(contract, feeLimit), visible, reverts ? { ret: 'FAILED', contractRet: 'REVERT' } : {}), visible },
     constant_result: [reverts ? '' : word(0n)],
     result: reverts ? { result: true, message: showMessage('REVERT opcode executed', visible) } : { result: true },
     energy_used: energy.total,
@@ -299,7 +316,6 @@ export function parseTransaction(params: Json, visible: boolean): Transaction {
     if (value && !(Array.isArray(value) && value.length === 0)) throw new NotSupported(`This mock does not support raw_data.${name}.`)
   }
   const signatures = Array.isArray(params.signature) ? params.signature : []
-  if (!signatures.every(isHex)) throw new NodeError('INVALID hex String')
 
   const raw: RawTransaction = {
     refBlockBytes: hexValue(rawData, 'ref_block_bytes'),
@@ -310,7 +326,7 @@ export function parseTransaction(params: Json, visible: boolean): Transaction {
     timestamp: integer(rawData, 'timestamp'),
     feeLimit: integer(rawData, 'fee_limit'),
   }
-  return makeTransaction(raw, signatures.map((signature) => signature.toLowerCase()))
+  return makeTransaction(raw, signatures.map(parseHex))
 }
 
 function parseContract(contract: Json, visible: boolean): Contract | undefined {
@@ -363,7 +379,7 @@ function getSignWeight({ view, params, visible }: Call): Json {
   const permission = permissionOf(owner, contract.permissionId)
   if (signatures.length === 0) return { permission, result: { code: 'NOT_ENOUGH_PERMISSION' }, transaction: shown }
   const problem = signatureProblem(transaction)
-  if (problem) return { permission, ...failure('PERMISSION_ERROR', problem) }
+  if (problem) return { permission, ...failure(problem === INVALID_SIGNATURE ? 'COMPUTE_ADDRESS_ERROR' : 'PERMISSION_ERROR', problem) }
   return { permission, approved_list: [owner], current_weight: 1, result: {}, transaction: shown }
 }
 

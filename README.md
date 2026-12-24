@@ -2,7 +2,7 @@
 
 Your code sends USDT on TRON. What does it do when the broadcast times out, but the node took the transaction? When the transaction is accepted and never mined? When TronGrid answers 429, or the transfer ends with `OUT_OF_ENERGY`?
 
-Nile and Shasta cannot give you these cases when a test needs them, and they need a faucet. This mock TRON node can. It runs on your machine, speaks the HTTP API of a real node, and works with TronWeb, tronpy and any other HTTP client. No API key, no faucet, no Docker.
+Nile and Shasta cannot give you these cases when a test needs them, and they need a faucet. This mock TRON node can. It runs on your machine, answers the HTTP calls that USDT and TRX payments need, and works with TronWeb, tronpy and any other HTTP client. No API key, no faucet, no Docker.
 
 ```sh
 npm install --save-dev tron-mock-node
@@ -104,10 +104,12 @@ print(client.get_contract(USDT).functions.balanceOf(SHOP))                # 2550
 | `POST /__mock/transfer` | `{"token": "USDT", "from": "T...", "to": "T...", "amount": "5", "result": "REVERT"}` |
 | `POST /__mock/fault` | `{"path": "wallet/broadcasttransaction", "type": "http_429", "times": 2}` |
 | `POST /__mock/lag` | `{"blocks": 3}` |
-| `POST /__mock/reset` | `{}`, or new `accounts` and `now` |
+| `POST /__mock/reset` | `{}`, or new `accounts` and `now`. They stay for the next reset |
 | `GET /__mock/requests` | |
 
 `npx tron-mock-node --help` lists the options.
+
+**tronpy and time:** tronpy takes the time of a new transaction from your computer, and the clock of the mock stands still. So call `reset` before each test, and leave `now` and `time` alone when tronpy builds the transaction.
 
 ## Library
 
@@ -123,7 +125,7 @@ print(client.get_contract(USDT).functions.balanceOf(SHOP))                # 2550
 | `node.fault(path, { type, times })` | The next requests to this path fail |
 | `node.lag(blocks)` | The node answers as if it had missed the newest blocks. `lag(0)` ends it |
 | `node.requests` | Every request: method, path, body, status, fault |
-| `node.reset()` | New chain, same accounts. No faults, no requests |
+| `node.reset({ accounts, now })` | New chain. Without options: same accounts. No faults, no requests |
 | `await node.close()` | Stops the server and ends open requests |
 
 ### Faults
@@ -136,18 +138,18 @@ print(client.get_contract(USDT).functions.balanceOf(SHOP))                # 2550
 | `duplicate` | `DUP_TRANSACTION_ERROR` | Accepted, as when a proxy sent the request twice |
 | `server_busy` | `SERVER_BUSY` | Nothing |
 | `http_429` | HTTP 429 with the text of TronGrid | Nothing |
-| `http_503` | HTTP 503 | Nothing |
+| `http_503` | HTTP 503 with a text of our own | Nothing |
 | `empty` | `{}`, as for an unknown transaction | Nothing |
 
 `http_429`, `http_503`, `empty` and `timeout_before_accept` work on every path. The others are for `wallet/broadcasttransaction`. With a timeout fault the request stays open until your client gives up, so give your client a short timeout.
 
-Some cases need no fault. Set a low `feeLimit` for `OUT_OF_ENERGY`, send more USDT than the sender has for `REVERT`, or mine 20 blocks before the broadcast for `TRANSACTION_EXPIRATION_ERROR`.
+Some cases need no fault. Set a low `feeLimit` for `OUT_OF_ENERGY`, send more USDT than the sender has for `REVERT`, or mine 20 blocks between building and sending for `TRANSACTION_EXPIRATION_ERROR` (25 with tronpy, see above).
 
 ## Three things real nodes do that surprise people
 
 The mock does them too. They come from the [java-tron 4.8.3 source](https://github.com/tronprotocol/java-tron/blob/GreatVoyage-v4.8.3/framework/src/main/java/org/tron/core/Wallet.java#L516).
 
-1. **`DUP_TRANSACTION_ERROR` does not mean that the payment went through.** With its ID cache on, a node remembers the ID before it checks the signature and the expiration. Send a refused transaction again and you get "Transaction already exists." We saw this on the Nile testnet on 24 December 2026 with an expired, an unsigned and an unfunded transaction. The java-tron default is off; `txIdCache: false` gives you that.
+1. **`DUP_TRANSACTION_ERROR` does not mean that the payment went through.** With its ID cache on, a node remembers the ID before it checks the signature and the expiration. Send a refused transaction to the same node again and you get "Transaction already exists." We saw this on the Nile testnet on 24 December 2026 with an expired, an unsigned and an unfunded transaction. The java-tron default is off; `txIdCache: false` gives you that.
 2. **`contractRet: "SUCCESS"` from `gettransactionbyid` does not mean that the transaction is in a block.** The node also serves waiting transactions, with the result of a trial run. Only `gettransactioninfobyid` with a `blockNumber` tells you.
 3. **A transaction can be in a block that is later than its expiration.** The node compares the expiration with the slot after the parent block. After missed slots the real block time is later. Test it with `skipSlots`.
 
@@ -170,7 +172,8 @@ Everything else gets HTTP 501 with a text that says what is missing. The mock ne
 - Block signatures, and the signatures of `addTransfer`, are zeros. Signatures of your own transactions are checked.
 - Each account has one key. No multi-signature, no TRC-10, no staking, no events API (`/v1/...`), no gRPC, no forks.
 - `getaccount` has no timestamps of last use, and `getcontract` has no bytecode.
-- Error texts differ between java-tron versions. The mock has those of 4.8.3. Compare codes, not texts.
+- Error texts differ between java-tron versions. The mock has those of 4.8.3, without the position (`1:12:`) and the Java class name that some nodes put in front. Compare codes, not texts.
+- Numbers must be JSON numbers: `"amount": "7"` in quotes is an error, as on real nodes.
 - It listens on 127.0.0.1. `--host 0.0.0.0` opens it to your network. There is no password, so do that only for containers.
 
 ## How we know that it answers like a real node

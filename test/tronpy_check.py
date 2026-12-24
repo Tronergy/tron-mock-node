@@ -57,6 +57,16 @@ def main() -> None:
             raise AssertionError("the second broadcast must be a duplicate")
         control("mine")
         assert client.get_account_balance(bob) * 1_000_000 == 2_500_000
+
+        control("reset")
+        late = client.trx.transfer(alice, bob, 1).build().sign(ALICE)
+        control("mine", count=25)
+        try:
+            late.broadcast()
+        except Exception as error:
+            assert "expired" in str(error).lower(), error
+        else:
+            raise AssertionError("the transaction must be expired")
         print("tronpy: ok")
     finally:
         server.terminate()

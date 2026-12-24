@@ -140,3 +140,46 @@ test('command line: a wrong option stops with a message', async () => {
   assert.equal(code, 1)
   assert.match(output, /--prot/)
 })
+
+test('paths are as strict as on a real node: // is fine, / at the end is not', async (context) => {
+  const { node } = await setup(context)
+  const first = await fetch(`${node.url}//wallet/getnowblock`)
+  assert.equal(first.status, 200)
+  assert.ok((await first.json()).blockID)
+  assert.equal((await fetch(`${node.url}/wallet/getnowblock/`)).status, 501)
+  assert.equal((await fetch(`${node.url}//`)).status, 501)
+})
+
+test('a number in quotes is refused in a JSON body and in a broadcast, and fine in a query', async (context) => {
+  const { node, ask, pay, send, transaction } = await setup(context)
+  assert.match((await ask('wallet/getblockbynum', { num: '5' })).Error, /Couldn't parse integer/)
+  assert.equal((await (await fetch(`${node.url}/wallet/getblockbynum?num=5`)).json()).block_header.raw_data.number, 5)
+  const payment = await pay()
+  payment.raw_data.expiration = String(payment.raw_data.expiration)
+  assert.match((await send(payment)).Error, /Couldn't parse integer/)
+  assert.deepEqual(await transaction(payment.txID), {})
+})
+
+test('0x in front of IDs, addresses and signatures is fine, as in java-tron', async (context) => {
+  const { node, ask, pay, send, info, tronWeb } = await setup(context)
+  const payment = await pay()
+  payment.signature = payment.signature.map((signature) => `0x${signature.replace(/^0x/, '')}`)
+  assert.equal((await send(payment)).result, true)
+  node.mine()
+  assert.equal((await info(`0x${payment.txID}`)).id, payment.txID)
+  assert.ok((await ask('wallet/getaccount', { address: `0x${tronWeb.address.toHex(ALICE.address)}` })).balance)
+})
+
+test('typing errors in field names are errors', async (context) => {
+  const { node } = await setup(context)
+  await assert.rejects(startMockNode({ accounts: { [ALICE.address]: { TRX: '5' } } }), /unknown field TRX/)
+  const { status, answer } = await post(node.url, '__mock/mine', { count: 1, skip_slots: 3 })
+  assert.equal(status, 400)
+  assert.match(answer.Error, /unknown field skip_slots/)
+})
+
+test('getsignweight: a signature that is no signature gets the code of real nodes', async (context) => {
+  const { ask, pay } = await setup(context)
+  const answer = await ask('wallet/getsignweight', { ...(await pay()), signature: ['11'.repeat(64) + '1b'] })
+  assert.equal(answer.result.code, 'COMPUTE_ADDRESS_ERROR')
+})

@@ -19,6 +19,9 @@ const MEMO_FEE = 1 * TRX
 const MAX_FEE_LIMIT = 15_000 * TRX
 /** java-tron counts this many bytes for the result of each transaction (Constant.MAX_RESULT_SIZE_IN_TX). */
 const RESULT_BYTES = 64
+const MAX_TRANSACTION_BYTES = 500 * 1024
+const MAX_CREATE_ACCOUNT_BYTES = 1000
+const SIGNATURE_FIELD_BYTES = 67
 
 export interface Account {
   balance: number
@@ -79,7 +82,7 @@ export interface View {
 }
 
 export type RefusalCode =
-  | 'SIGERROR' | 'CONTRACT_VALIDATE_ERROR' | 'BANDWITH_ERROR' | 'DUP_TRANSACTION_ERROR' | 'TAPOS_ERROR' | 'TRANSACTION_EXPIRATION_ERROR' | 'SERVER_BUSY'
+  | 'SIGERROR' | 'CONTRACT_VALIDATE_ERROR' | 'BANDWITH_ERROR' | 'DUP_TRANSACTION_ERROR' | 'TAPOS_ERROR' | 'TRANSACTION_EXPIRATION_ERROR' | 'TOO_BIG_TRANSACTION_ERROR' | 'SERVER_BUSY'
 
 export class Refusal extends Error {
   constructor(readonly code: RefusalCode, message: string) {
@@ -89,6 +92,7 @@ export class Refusal extends Error {
 
 const invalid = (message: string): Refusal => new Refusal('CONTRACT_VALIDATE_ERROR', `Contract validate error : ${message}`)
 const badSignature = (message: string): Refusal => new Refusal('SIGERROR', `Validate signature error: ${message}`)
+const tooBig = (message: string): Refusal => new Refusal('TOO_BIG_TRANSACTION_ERROR', message)
 const noBandwidth = (): Refusal => new Refusal('BANDWITH_ERROR', 'Account resource insufficient error.')
 
 export const emptyAccount = (createdAt: number): Account => ({ balance: 0, createdAt, energyLimit: 0, energyUsed: 0, netLimit: 0, netUsed: 0, freeNetUsed: 0 })
@@ -100,18 +104,22 @@ export function makeTransaction(raw: RawTransaction, signatures: string[] = [], 
 
 const bandwidthOf = (transaction: Transaction): number => encodeTransaction(transaction.rawBytes, transaction.signatures).length + RESULT_BYTES
 
+export const INVALID_SIGNATURE = 'the signature is not valid'
+
 /** java-tron TransactionCapsule.checkWeight, for an account with one key. */
 export function signatureProblem({ id, raw, signatures }: Transaction): string | undefined {
   if (signatures.length > 1) return `Signature count is ${signatures.length} more than key counts of permission : 1`
   const signer = recoverAddress(hexToBytes(id), signatures[0]!)
-  if (!signer) return 'the signature is not valid'
+  if (!signer) return INVALID_SIGNATURE
   return signer === raw.contract!.owner ? undefined : `${id} is signed by ${toBase58(signer)} but it is not contained of permission.`
 }
 
+const isAddress = (hex: string): boolean => /^41[0-9a-f]{40}$/.test(hex)
+
 /** java-tron TransferActuator.validate. `balance` is what the sender has left after bandwidth. */
 export function checkTrxTransfer(state: State, { owner, target, amount }: Contract, balance = state.accounts.get(owner)?.balance): void {
-  if (!owner) throw invalid('Invalid ownerAddress!')
-  if (!target) throw invalid('Invalid toAddress!')
+  if (!isAddress(owner)) throw invalid('Invalid ownerAddress!')
+  if (!isAddress(target)) throw invalid('Invalid toAddress!')
   if (owner === target) throw invalid('Cannot transfer TRX to yourself.')
   if (balance === undefined) throw invalid('Validate TransferContract error, no OwnerAccount.')
   if (amount <= 0) throw invalid('Amount must be greater than 0.')
@@ -145,6 +153,10 @@ function execute(before: State, transaction: Transaction, time: number): { state
 
   const size = bandwidthOf(transaction)
   const createsAccount = contract.type === 'TransferContract' && !state.accounts.has(contract.target)
+  const unsignedSize = size - RESULT_BYTES - transaction.signatures.length * SIGNATURE_FIELD_BYTES
+  if (createsAccount && unsignedSize > MAX_CREATE_ACCOUNT_BYTES) {
+    throw tooBig(`Too big new account transaction, TxId ${transaction.id}, the size is ${unsignedSize} bytes, maxTxSize ${MAX_CREATE_ACCOUNT_BYTES}`)
+  }
   if (sender.netLimit - sender.netUsed >= size) {
     sender.netUsed += size
     outcome.netUsage = size
@@ -210,6 +222,11 @@ export class Chain {
 
   private get head(): Block {
     return this.blocks[this.blocks.length - 1]!
+  }
+
+  /** The newest block that this node knows, which is older than `head` when it lags. */
+  private get visibleHead(): Block {
+    return this.blocks[this.head.header.number - this.lagBlocks]!
   }
 
   private addBlock(timestamp: number, transactions: Transaction[], outcomes: Map<string, Outcome>, state: State): void {
@@ -293,8 +310,7 @@ export class Chain {
   }
 
   /** The header a node puts on a transaction that it builds. */
-  draft(contract: Contract, feeLimit: number, memo = ''): Transaction {
-    const { head } = this.view()
+  draft(contract: Contract, feeLimit: number, memo = '', head = this.visibleHead): Transaction {
     return makeTransaction({
       refBlockBytes: head.id.slice(12, 16),
       refBlockHash: head.id.slice(16, 32),
@@ -337,6 +353,8 @@ export class Chain {
 
     const reference = blocks.findLast((block) => block.id.slice(12, 16) === raw.refBlockBytes)
     if (reference?.id.slice(16, 32) !== raw.refBlockHash) throw new Refusal('TAPOS_ERROR', 'Tapos check error.')
+    const size = bandwidthOf(transaction) + RESULT_BYTES
+    if (size > MAX_TRANSACTION_BYTES) throw tooBig(`Too big transaction with result, TxId ${id}, the size is ${size} bytes, maxTxSize ${MAX_TRANSACTION_BYTES}`)
     if (raw.expiration > headTime + DAY) throw expired
     if (waiting.has(id) || blocks.some((block) => block.outcomes.has(id))) {
       throw new Refusal('DUP_TRANSACTION_ERROR', 'Dup transaction.')
@@ -352,7 +370,8 @@ export class Chain {
       : { ...base, type: 'TriggerSmartContract', target: USDT_ADDRESS, amount: 0, data: TRANSFER + word(to) + word(amount) }
     // A limit of 10,000 energy pays for no transfer.
     const feeLimit = token === 'TRX' ? 0 : result === 'OUT_OF_ENERGY' ? 1 * TRX : 30 * TRX
-    const { raw } = this.draft(contract, feeLimit)
+    // Somebody else sends it through another node, so the lag of this one does not matter.
+    const { raw } = this.draft(contract, feeLimit, '', this.head)
     const transaction = makeTransaction(raw, ['0'.repeat(130)], { injected: result })
     this.accept(transaction)
     return transaction

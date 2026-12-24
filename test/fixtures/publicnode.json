@@ -2658,5 +2658,577 @@
     }
    }
   }
+ },
+ "usdtAccount": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getaccount",
+  "recordedAt": "2026-12-24T19:56:54.539Z",
+  "body": {
+   "address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "cut": "TRC-10 token lists removed",
+  "answer": {
+   "account_name": "TetherToken",
+   "type": "Contract",
+   "address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "balance": 1101072713437,
+   "net_window_size": 28800000,
+   "net_window_optimized": true,
+   "account_resource": {
+    "energy_window_size": 28800000,
+    "energy_window_optimized": true
+   },
+   "frozenV2": [
+    {},
+    {
+     "type": "ENERGY"
+    },
+    {
+     "type": "TRON_POWER"
+    }
+   ],
+   "asset_optimized": true
+  }
+ },
+ "base58NotVisible": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getaccount",
+  "recordedAt": "2026-12-24T19:56:55.911Z",
+  "body": {
+   "address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:12: INVALID hex String"
+  }
+ },
+ "hexVisible": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getaccount",
+  "recordedAt": "2026-12-24T19:56:57.156Z",
+  "body": {
+   "address": "4189cbcb2372e1c2fbc00f24895a406a0c722c89f3",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:12: invalid address for field: protocol.Account.address"
+  }
+ },
+ "oddId": {
+  "url": "https://tron-rpc.publicnode.com/wallet/gettransactionbyid",
+  "recordedAt": "2026-12-24T19:56:58.402Z",
+  "body": {
+   "value": "abc"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {}
+ },
+ "idWith0x": {
+  "url": "https://tron-rpc.publicnode.com/wallet/gettransactioninfobyid",
+  "recordedAt": "2026-12-24T19:56:59.660Z",
+  "body": {
+   "value": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {}
+ },
+ "blockNumberInQuotes": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getblockbynum",
+  "recordedAt": "2026-12-24T19:57:00.889Z",
+  "body": {
+   "num": "5"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:8: Couldn't parse integer: For input string: \"\"5\"\""
+  }
+ },
+ "blockNumberText": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getblockbynum",
+  "recordedAt": "2026-12-24T19:57:02.124Z",
+  "body": {
+   "num": "abc"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:8: Couldn't parse integer: For input string: \"\"abc\"\""
+  }
+ },
+ "blockNumberNegative": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getblockbynum",
+  "recordedAt": "2026-12-24T19:57:03.374Z",
+  "body": {
+   "num": -1
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {}
+ },
+ "blockIdText": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getblock",
+  "recordedAt": "2026-12-24T19:57:04.608Z",
+  "body": {
+   "id_or_num": "abc"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "id must be legal block hash."
+  }
+ },
+ "blockIdNegative": {
+  "url": "https://tron-rpc.publicnode.com/wallet/getblock",
+  "recordedAt": "2026-12-24T19:57:05.848Z",
+  "body": {
+   "id_or_num": "-1"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "num must be non-positive number."
+  }
+ },
+ "buildTrxInQuotes": {
+  "url": "https://tron-rpc.publicnode.com/wallet/createtransaction",
+  "recordedAt": "2026-12-24T19:57:07.089Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "to_address": "TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9",
+   "amount": "7",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:114: Couldn't parse integer: For input string: \"\"7\"\""
+  }
+ },
+ "buildTrxDecimal": {
+  "url": "https://tron-rpc.publicnode.com/wallet/createtransaction",
+  "recordedAt": "2026-12-24T19:57:08.328Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "to_address": "TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9",
+   "amount": 1.5,
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:114: Couldn't parse integer: For input string: \"1.5\""
+  }
+ },
+ "buildTrxNegative": {
+  "url": "https://tron-rpc.publicnode.com/wallet/createtransaction",
+  "recordedAt": "2026-12-24T19:57:09.563Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "to_address": "TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9",
+   "amount": -5,
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "Amount must be greater than 0."
+  }
+ },
+ "buildTrxShortAddress": {
+  "url": "https://tron-rpc.publicnode.com/wallet/createtransaction",
+  "recordedAt": "2026-12-24T19:57:10.797Z",
+  "body": {
+   "owner_address": "4189cbcb2372e1c2fbc00f24895a406a0c722c89f3",
+   "to_address": "4182",
+   "amount": 1
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "Invalid toAddress!"
+  }
+ },
+ "buildTrxNotAscii": {
+  "url": "https://tron-rpc.publicnode.com/wallet/createtransaction",
+  "recordedAt": "2026-12-24T19:57:12.040Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "to_address": "Тест€",
+   "amount": 1,
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "Error": "1:68: invalid address for field: protocol.TransferContract.to_address"
+  }
+ },
+ "buildTrxMemoNotAscii": {
+  "url": "https://tron-rpc.publicnode.com/wallet/createtransaction",
+  "recordedAt": "2026-12-24T19:57:13.276Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "to_address": "TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9",
+   "amount": 1,
+   "extra_data": "Привет €",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "raw_data": {
+    "ref_block_bytes": "688c",
+    "ref_block_hash": "bbccbe38153d1bec",
+    "expiration": 1798142292000,
+    "data": "d09fd180d0b8d0b2d0b5d18220e282ac",
+    "contract": [
+     {
+      "parameter": {
+       "value": {
+        "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+        "to_address": "TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9",
+        "amount": 1
+       },
+       "type_url": "type.googleapis.com/protocol.TransferContract"
+      },
+      "type": "TransferContract"
+     }
+    ],
+    "timestamp": 1798142234529
+   },
+   "raw_data_hex": "0a02688c2208bbccbe38153d1bec40a0e087cdaa345210d09fd180d0b8d0b2d0b5d18220e282ac5a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a154189cbcb2372e1c2fbc00f24895a406a0c722c89f312154182dd6b9966724ae2fdc79b416c7588da67ff1b35180170a19f84cdaa34",
+   "txID": "d9ef2e2fae276fb549138c8d4f8243b27050e6ee452384d90967a60c712468e0",
+   "visible": true
+  }
+ },
+ "buildUsdtLimitInQuotes": {
+  "url": "https://tron-rpc.publicnode.com/wallet/triggersmartcontract",
+  "recordedAt": "2026-12-24T19:57:14.521Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b350000000000000000000000000000000000000000000000000000000000000001",
+   "visible": true,
+   "fee_limit": "30000000"
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "transaction": {
+    "raw_data": {
+     "ref_block_bytes": "688d",
+     "ref_block_hash": "8b56a9e9171ee1d2",
+     "expiration": 1798142295000,
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+         "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+         "data": "a9059cbb00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b350000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "timestamp": 1798142235776,
+     "fee_limit": 30000000
+    },
+    "raw_data_hex": "0a02688d22088b56a9e9171ee1d240d8f787cdaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a154189cbcb2372e1c2fbc00f24895a406a0c722c89f3121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b3500000000000000000000000000000000000000000000000000000000000000017080a984cdaa3490018087a70e",
+    "txID": "83b23c943a4bca4e4dba057458a50dca2ebd08fa239ec38b91c2ed5c1650fe60",
+    "visible": true
+   },
+   "result": {
+    "result": true
+   }
+  }
+ },
+ "balanceOfNoAccount": {
+  "url": "https://tron-rpc.publicnode.com/wallet/triggerconstantcontract",
+  "recordedAt": "2026-12-24T19:57:15.765Z",
+  "body": {
+   "owner_address": "TEwq5r7nU7eDzeTLPUkPsgdPEhv5fGdW44",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "balanceOf(address)",
+   "parameter": "0000000000000000000000000000000000000000000000000000000000000099",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "transaction": {
+    "raw_data": {
+     "ref_block_bytes": "688d",
+     "ref_block_hash": "8b56a9e9171ee1d2",
+     "expiration": 1798142295000,
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "owner_address": "TEwq5r7nU7eDzeTLPUkPsgdPEhv5fGdW44",
+         "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+         "data": "70a082310000000000000000000000000000000000000000000000000000000000000099"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "timestamp": 1798142237017
+    },
+    "ret": [
+     {}
+    ],
+    "raw_data_hex": "0a02688d22088b56a9e9171ee1d240d8f787cdaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a15413695eacdc2dd05036c8a45710c64a24f0dda332a121541a614f803b6fd780986a42c78ec9c7f77e6ded13c222470a08231000000000000000000000000000000000000000000000000000000000000009970d9b284cdaa34",
+    "txID": "7b60dd54f2ba00420054db1b8a4656ebb949580ea93863b7428130cbeaa1dcca",
+    "visible": true
+   },
+   "constant_result": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "result": {
+    "result": true
+   },
+   "energy_used": 4062,
+   "energy_penalty": 3127
+  }
+ },
+ "simulateNoAccount": {
+  "url": "https://tron-rpc.publicnode.com/wallet/triggerconstantcontract",
+  "recordedAt": "2026-12-24T19:57:17.008Z",
+  "body": {
+   "owner_address": "TEwq5r7nU7eDzeTLPUkPsgdPEhv5fGdW44",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b350000000000000000000000000000000000000000000000000000000000000001",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "transaction": {
+    "raw_data": {
+     "ref_block_bytes": "688e",
+     "ref_block_hash": "5c41c085444529ce",
+     "expiration": 1798142298000,
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "owner_address": "TEwq5r7nU7eDzeTLPUkPsgdPEhv5fGdW44",
+         "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+         "data": "a9059cbb00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b350000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "timestamp": 1798142238256
+    },
+    "ret": [
+     {
+      "ret": "FAILED",
+      "contractRet": "REVERT"
+     }
+    ],
+    "raw_data_hex": "0a02688e22085c41c085444529ce40908f88cdaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a15413695eacdc2dd05036c8a45710c64a24f0dda332a121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b35000000000000000000000000000000000000000000000000000000000000000170b0bc84cdaa34",
+    "txID": "b830a4bf49ad3d4b48b2259704fe99c56d757c96173874c806bded8cf9506746",
+    "visible": true
+   },
+   "constant_result": [
+    ""
+   ],
+   "result": {
+    "result": true,
+    "message": "REVERT opcode executed"
+   },
+   "energy_used": 8624,
+   "energy_penalty": 6640
+  }
+ },
+ "simulateHuge": {
+  "url": "https://tron-rpc.publicnode.com/wallet/triggerconstantcontract",
+  "recordedAt": "2026-12-24T19:57:18.243Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b35ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "transaction": {
+    "raw_data": {
+     "ref_block_bytes": "688e",
+     "ref_block_hash": "5c41c085444529ce",
+     "expiration": 1798142298000,
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+         "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+         "data": "a9059cbb00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b35ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "timestamp": 1798142239490
+    },
+    "ret": [
+     {
+      "ret": "FAILED",
+      "contractRet": "REVERT"
+     }
+    ],
+    "raw_data_hex": "0a02688e22085c41c085444529ce40908f88cdaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a154189cbcb2372e1c2fbc00f24895a406a0c722c89f3121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b35ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7082c684cdaa34",
+    "txID": "1325b5154b263f3c87b5847c7903edfdc538dc8fb286e90200accd49753e9b19",
+    "visible": true
+   },
+   "constant_result": [
+    ""
+   ],
+   "result": {
+    "result": true,
+    "message": "REVERT opcode executed"
+   },
+   "energy_used": 8624,
+   "energy_penalty": 6640
+  }
+ },
+ "simulateSelf": {
+  "url": "https://tron-rpc.publicnode.com/wallet/triggerconstantcontract",
+  "recordedAt": "2026-12-24T19:57:19.477Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000089cbcb2372e1c2fbc00f24895a406a0c722c89f30000000000000000000000000000000000000000000000000000000000000001",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "transaction": {
+    "raw_data": {
+     "ref_block_bytes": "688e",
+     "ref_block_hash": "5c41c085444529ce",
+     "expiration": 1798142298000,
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+         "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+         "data": "a9059cbb00000000000000000000000089cbcb2372e1c2fbc00f24895a406a0c722c89f30000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "timestamp": 1798142240724
+    },
+    "ret": [
+     {}
+    ],
+    "raw_data_hex": "0a02688e22085c41c085444529ce40908f88cdaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a154189cbcb2372e1c2fbc00f24895a406a0c722c89f3121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb00000000000000000000000089cbcb2372e1c2fbc00f24895a406a0c722c89f3000000000000000000000000000000000000000000000000000000000000000170d4cf84cdaa34",
+    "txID": "3e52048df502125ad492747b4876d16043256b794a8076e99804263e0505e831",
+    "visible": true
+   },
+   "constant_result": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "result": {
+    "result": true
+   },
+   "energy_used": 64285,
+   "logs": [
+    {
+     "address": "G9AHnMvAgqKJ2eWErupYfdzu6hgWVUZqu",
+     "topics": [
+      "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "00000000000000000000000089cbcb2372e1c2fbc00f24895a406a0c722c89f3",
+      "00000000000000000000000089cbcb2372e1c2fbc00f24895a406a0c722c89f3"
+     ],
+     "data": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+   ],
+   "energy_penalty": 49635
+  }
+ },
+ "simulateZeroNewHolder": {
+  "url": "https://tron-rpc.publicnode.com/wallet/triggerconstantcontract",
+  "recordedAt": "2026-12-24T19:57:20.716Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000000000000000000000000000000000000000000990000000000000000000000000000000000000000000000000000000000000000",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "answer": {
+   "transaction": {
+    "raw_data": {
+     "ref_block_bytes": "688f",
+     "ref_block_hash": "e17a2a9a34f067ce",
+     "expiration": 1798142301000,
+     "contract": [
+      {
+       "parameter": {
+        "value": {
+         "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+         "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+         "data": "a9059cbb00000000000000000000000000000000000000000000000000000000000000990000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+       },
+       "type": "TriggerSmartContract"
+      }
+     ],
+     "timestamp": 1798142241974
+    },
+    "ret": [
+     {}
+    ],
+    "raw_data_hex": "0a02688f2208e17a2a9a34f067ce40c8a688cdaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a154189cbcb2372e1c2fbc00f24895a406a0c722c89f3121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb0000000000000000000000000000000000000000000000000000000000000099000000000000000000000000000000000000000000000000000000000000000070b6d984cdaa34",
+    "txID": "45d18f2ec7a5ba4bd31aff8aed92a5019051e12c614192dc20665c27921760b6",
+    "visible": true
+   },
+   "constant_result": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "result": {
+    "result": true
+   },
+   "energy_used": 63999,
+   "logs": [
+    {
+     "address": "G9AHnMvAgqKJ2eWErupYfdzu6hgWVUZqu",
+     "topics": [
+      "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "00000000000000000000000089cbcb2372e1c2fbc00f24895a406a0c722c89f3",
+      "0000000000000000000000000000000000000000000000000000000000000099"
+     ],
+     "data": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "energy_penalty": 49415
+  }
  }
 }

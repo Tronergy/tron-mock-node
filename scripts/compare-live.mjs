@@ -1,12 +1,13 @@
 // Compares the mock with live nodes, by hand or once a week in CI: npm run test:live
 // Read-only, one call per 1.2 seconds. No transaction is signed or sent.
 import { readFileSync } from 'node:fs'
+import { isDeepStrictEqual } from 'node:util'
 import { startMockNode } from '../dist/index.js'
-import { ACCOUNTS, SAME, SAME_ENERGY, SAME_SHAPE, shapeDifferences } from '../test/conformance-cases.mjs'
+import { ACCOUNTS, plain, SAME, SAME_ENERGY, SAME_SHAPE, shapeDifferences } from '../test/conformance-cases.mjs'
 import { post } from '../test/keys.mjs'
 import { call, NODES } from './nodes.mjs'
 
-const plain = (answer) => JSON.stringify(typeof answer?.Error === 'string' ? answer.Error.replace(/^class [\w.$]+ : /, '') : answer)
+const same = (mock, real) => isDeepStrictEqual(plain(mock), plain(real))
 const mock = await startMockNode({ accounts: ACCOUNTS })
 let failures = 0
 for (const node of Object.keys(NODES)) {
@@ -20,10 +21,10 @@ for (const node of Object.keys(NODES)) {
     const { answer } = await post(mock.url, path, body)
     // The real account also has old TRC-10 tokens, and the time decides which usage fields are zero.
     const optional = ['transaction.ret[].contractRet', 'NetLimit', 'freeNetUsed', 'NetUsed', 'EnergyUsed', 'net_usage', 'free_net_usage']
-    if (name.startsWith('account')) optional.push(...Object.keys(live.answer).filter((key) => /asset/i.test(key)).flatMap((key) => [key, `${key}[]`, `${key}[].key`, `${key}[].value`]))
+    if (/account$/i.test(name) || name === 'accountHex') optional.push(...Object.keys(live.answer).filter((key) => /asset/i.test(key)).flatMap((key) => [key, `${key}[]`, `${key}[].key`, `${key}[].value`]))
     if (name === 'resources') optional.push(...['assetNetUsed', 'assetNetLimit'].flatMap((key) => [key, `${key}[]`, `${key}[].key`, `${key}[].value`]))
     const problems = live.status === 429 ? ['not compared: rate limit'] : SAME.includes(name)
-      ? (plain(answer) === plain(live.answer) ? [] : [`mock ${plain(answer).slice(0, 200)} but live ${plain(live.answer).slice(0, 200)}`])
+      ? (same(answer, live.answer) ? [] : [`mock ${JSON.stringify(answer).slice(0, 200)} but live ${JSON.stringify(live.answer).slice(0, 200)}`])
       : shapeDifferences(answer, live.answer, { ...SAME_SHAPE[name], optional })
     if (SAME_ENERGY.includes(name) && answer.energy_used !== live.answer.energy_used) problems.push(`energy ${answer.energy_used} in the mock, ${live.answer.energy_used} live`)
     if (problems.length) failures += 1

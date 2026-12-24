@@ -4,6 +4,9 @@ const NEVER_USED = 'TEwq5r7nU7eDzeTLPUkPsgdPEhv5fGdW44'
 const HOLDER = 'TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G'
 const OTHER_HOLDER = 'TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9'
 
+/** Without the class name ("class org.tron...Exception : text"), which differs between versions, and the position "1:12:", which the mock leaves out. */
+export const plain = (answer) => (typeof answer?.Error === 'string' ? { Error: answer.Error.replace(/^class [\w.$]+ : /, '').replace(/^\d+:\d+: /, '') } : answer)
+
 /** The two real accounts of the recordings, with roughly their real balances. */
 export const ACCOUNTS = { [HOLDER]: { trx: '156', usdt: '6000', energy: 1256 }, [OTHER_HOLDER]: { trx: '1', usdt: '3' } }
 
@@ -16,6 +19,8 @@ const BUILT = ['raw_data', 'raw_data_hex', 'txID', 'visible']
 export const SAME = [
   'futureBlock', 'unknownTransaction', 'unknownInfo', 'unknownInfoSolid', 'futureInfos', 'infosOfBlock0', 'unusedAccount', 'unusedResources',
   'chainParameters', 'buildUsdtNoOwner', 'buildTrxNoOwnerAccount', 'buildTrxToSelf', 'buildTrxZero', 'buildTrxTooMuch', 'buildTrxEmpty', 'invalidJson', 'noRawData', 'noContract',
+  'invalidId', 'invalidAddress', 'base58NotVisible', 'hexVisible', 'oddId', 'idWith0x', 'blockNumberInQuotes', 'blockNumberText', 'blockNumberNegative', 'blockIdText', 'blockIdNegative',
+  'buildTrxInQuotes', 'buildTrxDecimal', 'buildTrxNegative', 'buildTrxShortAddress', 'buildTrxNotAscii',
 ]
 export const SAME_SHAPE = {
   nowBlockHeader: { need: BLOCK },
@@ -38,11 +43,20 @@ export const SAME_SHAPE = {
   buildTrx: { need: BUILT },
   signWeight: { need: ['permission', 'transaction', 'result'] },
   signWeightHex: { need: ['permission', 'transaction', 'result'] },
+  usdtAccount: { need: ['account_name', 'type', 'address'], realOnly: ['balance'] }, // people sent TRX to it
+  buildTrxMemoNotAscii: { need: BUILT },
+  buildUsdtLimitInQuotes: { need: ['transaction', 'result'] },
+  balanceOfNoAccount: { need: ['constant_result'] },
+  simulateNoAccount: { need: ['constant_result', 'result'] },
+  simulateHuge: { need: ['constant_result', 'result'] },
+  simulateSelf: { need: ['constant_result', 'logs'] },
+  simulateZeroNewHolder: { need: ['constant_result', 'logs'] },
   contract: { need: ['abi', 'name'], realOnly: ['bytecode'] }, // the mock runs no bytecode
 }
 SAME_SHAPE.accountHex = SAME_SHAPE.account
 /** The number values of these must be equal too. */
-export const SAME_ENERGY = ['balanceOf', 'simulateTransfer', 'simulateZero', 'simulateNewHolder', 'simulateRevert', 'simulateZeroAddress']
+export const SAME_ENERGY = ['balanceOf', 'simulateTransfer', 'simulateZero', 'simulateNewHolder', 'simulateRevert', 'simulateZeroAddress',
+  'balanceOfNoAccount', 'simulateNoAccount', 'simulateHuge', 'simulateSelf', 'simulateZeroNewHolder']
 
 /** { "path.to.field": "type" }, with [] for lists. */
 export function shape(value, path = '', into = new Map()) {

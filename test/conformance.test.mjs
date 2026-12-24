@@ -2,15 +2,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { after, before, describe, test } from 'node:test'
 import { startMockNode } from '../dist/index.js'
-import { ACCOUNTS, SAME, SAME_ENERGY, SAME_SHAPE, shapeDifferences } from './conformance-cases.mjs'
+import { ACCOUNTS, plain, SAME, SAME_ENERGY, SAME_SHAPE, shapeDifferences } from './conformance-cases.mjs'
 import { ALICE, BOB, connect, post, USDT } from './keys.mjs'
 import { refusedTransactions } from './refused.mjs'
 
 const load = (name) => JSON.parse(readFileSync(new URL(`fixtures/${name}.json`, import.meta.url), 'utf8'))
 const recordings = { publicnode: load('publicnode'), trongrid: load('trongrid') }
-// java-tron versions differ in the class name before the text: "class org.tron...Exception : text" or "text".
-// The position "1:12:" of the parser is left out by the mock.
-const plain = (answer) => (typeof answer?.Error === 'string' ? { Error: answer.Error.replace(/^class [\w.$]+ : /, '').replace(/^\d+:\d+: /, '') } : answer)
 const pathOf = ({ url }) => new URL(url).pathname.slice(1)
 
 for (const [name, fixtures] of Object.entries(recordings)) {
@@ -19,7 +16,7 @@ for (const [name, fixtures] of Object.entries(recordings)) {
     before(async () => { node = await startMockNode({ accounts: ACCOUNTS }) })
     after(() => node.close())
 
-    for (const key of [...SAME, 'invalidId', 'invalidAddress'].filter((key) => fixtures[key])) {
+    for (const key of SAME.filter((key) => fixtures[key])) {
       test(`${key}: equal answer`, async (context) => {
         const recorded = fixtures[key]
         // One TronGrid backend is older: other texts for two broken requests, and fewer chain parameters.
@@ -43,7 +40,7 @@ for (const [name, fixtures] of Object.entries(recordings)) {
           assert.equal(answer.energy_used, recorded.answer.energy_used)
           assert.equal(answer.energy_penalty, recorded.answer.energy_penalty)
           assert.deepEqual(answer.result, recorded.answer.result)
-          if (key !== 'balanceOf') assert.deepEqual(answer.constant_result, recorded.answer.constant_result)
+          if (!key.startsWith('balanceOf')) assert.deepEqual(answer.constant_result, recorded.answer.constant_result)
           assert.deepEqual(answer.logs, recorded.answer.logs)
         }
       })

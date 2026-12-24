@@ -4,7 +4,7 @@ export const TRANSFER = 'a9059cbb'
 export const BALANCE_OF = '70a08231'
 export const TRANSFER_EVENT = 'ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'
 
-const ZERO_ADDRESS = '41' + '0'.repeat(40)
+export const ZERO_ADDRESS = '41' + '0'.repeat(40)
 
 export interface EnergyUse {
   total: number
