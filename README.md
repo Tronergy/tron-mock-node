@@ -165,7 +165,7 @@ Everything else gets HTTP 501 with a text that says what is missing. The mock ne
 
 ## Limits
 
-- **It runs no contracts.** To test your own contract use [`tronbox/tre`](https://hub.docker.com/r/tronbox/tre), a private chain in Docker, or [`@metamask/java-tron-up`](https://www.npmjs.com/package/@metamask/java-tron-up), which starts a real java-tron.
+- **It runs no contracts.** To test your own contract use [`tronbox/tre`](https://hub.docker.com/r/tronbox/tre), a private chain in Docker, or [`@metamask/java-tron-up`](https://www.npmjs.com/package/@metamask/java-tron-up), which installs a real java-tron for tests.
 - USDT energy is the mainnet value of 24 December 2026: 64,285 for a recipient with USDT, 130,285 for one without, 8,624 for a revert. The network can change this. The mock does not. The contract owner pays no part of it.
 - Used energy and bandwidth do not come back with time. Use `reset()`.
 - For `OUT_OF_ENERGY` the text in `resMessage` and `energy_penalty_total` are approximate, because the mock does not know which instruction ran out.
