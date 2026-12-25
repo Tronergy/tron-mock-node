@@ -192,6 +192,6 @@ npm run test:live      # compares again with the live nodes, read-only
 
 ## Who makes this
 
-[Tronergy](https://docs.tronergy.io?utm_source=github&utm_medium=repository&utm_campaign=tron-mock-node), a service that rents TRON energy. You do not need us for tests: the mock never calls our servers, and its energy is free and made up. Renting helps only on mainnet, when you send USDT often and have no staked TRX. If you send rarely, or your account already has enough energy, it does not. To see what one real transfer costs, use [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee).
+[Tronergy](https://tronergy.io?utm_source=github&utm_medium=repository&utm_campaign=tron-mock-node), a service that rents TRON energy. You do not need us for tests: the mock never calls our servers, and its energy is free and made up. Renting helps only on mainnet, when you send USDT often and have no staked TRX. If you send rarely, or your account already has enough energy, it does not. To see what one real transfer costs, use [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee).
 
 This is not an official TRON or Tether project. MIT licence.
