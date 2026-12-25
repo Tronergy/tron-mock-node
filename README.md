@@ -190,6 +190,13 @@ npm run test:python    # needs: pip install tronpy
 npm run test:live      # compares again with the live nodes, read-only
 ```
 
+## Related tools
+
+- [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee): what one USDT transfer will cost, for Node.js, Python and Go
+- [tron-tx-verdict](https://github.com/Tronergy/tron-tx-verdict): is a sent transaction final, and is it safe to pay again
+- [tron-error-explainer](https://github.com/Tronergy/tron-error-explainer): what a TRON error means and what to do next
+- [tron-permissions](https://github.com/Tronergy/tron-permissions): read, build and check multisig permissions
+
 ## Who makes this
 
 [Tronergy](https://tronergy.io?utm_source=github&utm_medium=repository&utm_campaign=tron-mock-node), a service that rents TRON energy. You do not need us for tests: the mock never calls our servers, and its energy is free and made up. Renting helps only on mainnet, when you send USDT often and have no staked TRX. If you send rarely, or your account already has enough energy, it does not. To see what one real transfer costs, use [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee).
