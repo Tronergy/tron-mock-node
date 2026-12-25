@@ -3001,5 +3001,55 @@
    ],
    "energy_penalty": 49415
   }
+ },
+ "estimateEnergy": {
+  "url": "https://api.trongrid.io/wallet/estimateenergy",
+  "recordedAt": "2026-12-25T00:56:52.388Z",
+  "body": {
+   "owner_address": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
+   "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b350000000000000000000000000000000000000000000000000000000000000001",
+   "visible": true
+  },
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "answer": {
+   "result": {
+    "code": "CONTRACT_VALIDATE_ERROR",
+    "message": "this node does not support estimate energy"
+   }
+  }
+ },
+ "estimateEnergyHex": {
+  "url": "https://api.trongrid.io/walletsolidity/estimateenergy",
+  "recordedAt": "2026-12-25T00:56:53.739Z",
+  "body": {
+   "owner_address": "4189cbcb2372e1c2fbc00f24895a406a0c722c89f3",
+   "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+   "function_selector": "transfer(address,uint256)",
+   "parameter": "00000000000000000000000082dd6b9966724ae2fdc79b416c7588da67ff1b350000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "answer": {
+   "result": {
+    "code": "CONTRACT_VALIDATE_ERROR",
+    "message": "74686973206e6f646520646f6573206e6f7420737570706f727420657374696d61746520656e65726779"
+   }
+  }
+ },
+ "estimateEnergyNoOwner": {
+  "url": "https://api.trongrid.io/wallet/estimateenergy",
+  "recordedAt": "2026-12-25T00:56:54.974Z",
+  "body": {},
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "answer": {
+   "result": {
+    "code": "OTHER_ERROR",
+    "message": "636c617373206a6176612e73656375726974792e496e76616c6964506172616d65746572457863657074696f6e203a206f776e65725f616464726573732069736e2774207365742e"
+   }
+  }
  }
 }

@@ -21,6 +21,7 @@ export const SAME = [
   'chainParameters', 'buildUsdtNoOwner', 'buildTrxNoOwnerAccount', 'buildTrxToSelf', 'buildTrxZero', 'buildTrxTooMuch', 'buildTrxEmpty', 'invalidJson', 'noRawData', 'noContract',
   'invalidId', 'invalidAddress', 'base58NotVisible', 'hexVisible', 'oddId', 'idWith0x', 'blockNumberInQuotes', 'blockNumberText', 'blockNumberNegative', 'blockIdText', 'blockIdNegative',
   'buildTrxInQuotes', 'buildTrxDecimal', 'buildTrxNegative', 'buildTrxShortAddress', 'buildTrxNotAscii',
+  'estimateEnergy', 'estimateEnergyHex', 'estimateEnergyNoOwner',
 ]
 export const SAME_SHAPE = {
   nowBlockHeader: { need: BLOCK },

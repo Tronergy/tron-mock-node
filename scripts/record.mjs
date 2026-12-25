@@ -78,6 +78,9 @@ const common = [
   ['simulateNoAccount', 'wallet/triggerconstantcontract', { ...usdtCall('transfer(address,uint256)', OTHER_HOLDER_WORD + word(1)), owner_address: UNUSED }],
   ['simulateHuge', 'wallet/triggerconstantcontract', usdtCall('transfer(address,uint256)', OTHER_HOLDER_WORD + 'f'.repeat(64))],
   ['simulateSelf', 'wallet/triggerconstantcontract', usdtCall('transfer(address,uint256)', word('0x89cbcb2372e1c2fbc00f24895a406a0c722c89f3') + word(1))],
+  ['estimateEnergy', 'wallet/estimateenergy', usdtCall('transfer(address,uint256)', OTHER_HOLDER_WORD + word(1))],
+  ['estimateEnergyHex', 'walletsolidity/estimateenergy', { owner_address: '4189cbcb2372e1c2fbc00f24895a406a0c722c89f3', contract_address: '41a614f803b6fd780986a42c78ec9c7f77e6ded13c', function_selector: 'transfer(address,uint256)', parameter: OTHER_HOLDER_WORD + word(1) }],
+  ['estimateEnergyNoOwner', 'wallet/estimateenergy', {}],
   ['simulateZeroNewHolder', 'wallet/triggerconstantcontract', usdtCall('transfer(address,uint256)', word(153) + word(0))],
 ]
 const transactions = Object.entries(TX).flatMap(([name, value]) => [

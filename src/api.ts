@@ -383,6 +383,14 @@ function getSignWeight({ view, params, visible }: Call): Json {
   return { permission, approved_list: [owner], current_weight: 1, result: {}, transaction: shown }
 }
 
+/** TronGrid and PublicNode have this call switched off. They read owner_address first, and then nothing else. */
+function estimateEnergy({ params, visible }: Call): Json {
+  const failure = (code: string, message: string): Json => ({ result: { code, message: showMessage(message, visible) } })
+  return params.owner_address
+    ? failure('CONTRACT_VALIDATE_ERROR', 'this node does not support estimate energy')
+    : failure('OTHER_ERROR', "class java.security.InvalidParameterException : owner_address isn't set.")
+}
+
 const reads: Record<string, (call: Call) => unknown> = {
   getnowblock: ({ view, visible }) => printBlock(view.head, visible),
   getblock: getBlock,
@@ -392,6 +400,7 @@ const reads: Record<string, (call: Call) => unknown> = {
   gettransactioninfobyid: getTransactionInfoById,
   gettransactioninfobyblocknum: getTransactionInfoByBlockNum,
   triggerconstantcontract: (call) => trigger(call, true),
+  estimateenergy: estimateEnergy,
 }
 
 const walletOnly: Record<string, (call: Call) => unknown> = {

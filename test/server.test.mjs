@@ -12,7 +12,7 @@ const file = (path) => fileURLToPath(new URL(path, import.meta.url))
 
 test('an unknown path gets 501 and a clear text', async (context) => {
   const { node } = await setup(context)
-  for (const path of ['wallet/freezebalancev2', 'wallet/estimateenergy', 'v1/accounts/x', 'walletsolidity/getchainparameters', '']) {
+  for (const path of ['wallet/freezebalancev2', 'v1/accounts/x', 'walletsolidity/getchainparameters', '']) {
     const { status, answer } = await post(node.url, path)
     assert.equal(status, 501)
     assert.match(answer.Error, /tron-mock-node does not have/)
