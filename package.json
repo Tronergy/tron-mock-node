@@ -54,7 +54,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "test": "npm run build && node --test test/*.test.mjs examples/*/*.test.mjs",
     "test:python": "npm run build && python3 test/tronpy_check.py",
     "test:live": "npm run build && node scripts/compare-live.mjs",
     "prepack": "npm run build"

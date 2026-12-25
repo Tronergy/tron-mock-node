@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `estimateenergy` answers as TronGrid and PublicNode do, which have it switched off. It was HTTP 501 before.
+- New example: estimate the fee of a USDT transfer, with tests.
+
 ## 0.1.0 (2026-12-24)
 
 First version.

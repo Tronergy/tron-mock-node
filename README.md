@@ -66,6 +66,8 @@ test('a timeout after the node accepted does not pay twice', async (t) => {
 
 The mock uses the mainnet address of USDT, so the code under test needs no change except the node URL.
 
+More examples: [what a USDT transfer will cost, with tests for energy, bandwidth and a wallet without enough TRX](https://github.com/Tronergy/tron-mock-node/tree/main/examples/estimate-fee).
+
 ## Python, PHP, Go and other languages
 
 Start the server, and control it with POST requests:
@@ -155,9 +157,11 @@ The mock does them too. They come from the [java-tron 4.8.3 source](https://gith
 
 ## What it covers
 
-`/wallet`: `getnowblock`, `getblock`, `getblockbynum`, `getaccount`, `getaccountresource`, `getchainparameters`, `getcontract`, `getsignweight`, `createtransaction`, `triggerconstantcontract`, `triggersmartcontract`, `broadcasttransaction`, `gettransactionbyid`, `gettransactioninfobyid`, `gettransactioninfobyblocknum`.
+`/wallet`: `getnowblock`, `getblock`, `getblockbynum`, `getaccount`, `getaccountresource`, `getchainparameters`, `getcontract`, `getsignweight`, `createtransaction`, `triggerconstantcontract`, `estimateenergy`, `triggersmartcontract`, `broadcasttransaction`, `gettransactionbyid`, `gettransactioninfobyid`, `gettransactioninfobyblocknum`.
 
-`/walletsolidity`: `getnowblock`, `getblock`, `getblockbynum`, `getaccount`, `triggerconstantcontract`, `gettransactionbyid`, `gettransactioninfobyid`, `gettransactioninfobyblocknum`.
+`/walletsolidity`: `getnowblock`, `getblock`, `getblockbynum`, `getaccount`, `triggerconstantcontract`, `estimateenergy`, `gettransactionbyid`, `gettransactioninfobyid`, `gettransactioninfobyblocknum`.
+
+`estimateenergy` answers what TronGrid and PublicNode answer: this node does not support estimate energy.
 
 Transactions: TRX transfers and USDT `transfer(address,uint256)`. Reads: USDT `balanceOf(address)`.
 
