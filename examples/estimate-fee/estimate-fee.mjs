@@ -25,7 +25,7 @@ export function feeOf({ energy, bandwidth, resources, balance, energyPrice, band
 
   let ending = 'SUCCESS'
   if (balance < bandwidthSun) ending = 'BANDWITH_ERROR' // the node refuses it. The spelling is TRON's
-  else if (balance < bandwidthSun + energySun || feeLimit < energy * energyPrice) ending = 'OUT_OF_ENERGY' // it fails and still costs TRX
+  else if (balance < bandwidthSun + energySun || feeLimit < energy * energyPrice) ending = 'OUT_OF_ENERGY' // it fails and can still cost TRX
   return { energy, missingEnergy, bandwidth, energySun, bandwidthSun, totalSun: energySun + bandwidthSun, ending }
 }
 
