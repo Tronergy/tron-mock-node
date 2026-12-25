@@ -17,7 +17,7 @@ console.log(await estimateUsdtFee(tronWeb, { from: 'T...', to: 'T...', units: 1_
 }
 ```
 
-`ending` is `SUCCESS`, `OUT_OF_ENERGY` (it fails and still costs TRX) or `BANDWITH_ERROR` (the node refuses it, no cost). Without enough USDT the function throws.
+`ending` is `SUCCESS`, `OUT_OF_ENERGY` (it fails and can still cost TRX) or `BANDWITH_ERROR` (the node refuses it, no cost). Without enough USDT the function throws.
 
 ## Run the tests
 
