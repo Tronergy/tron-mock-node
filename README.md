@@ -4,6 +4,8 @@ Your code sends USDT on TRON. What does it do when the broadcast times out, but 
 
 Nile and Shasta cannot give you these cases when a test needs them, and they need a faucet. This mock TRON node can. It runs on your machine, answers the HTTP calls that USDT and TRX payments need, and works with TronWeb, tronpy and any other HTTP client. No API key, no faucet, no Docker.
 
+The mock charges what mainnet charges in December 2026: a USDT transfer uses 64,285 energy if the recipient holds USDT and 130,285 if it holds none. An account without energy burns 6.4285 or 13.0285 TRX, plus 0.345 TRX when it has no free bandwidth. So your tests also find a wallet with too little TRX and a `fee_limit` that is too low. To compare with the real network, run `npm run test:live` in this repository or `npx tron-usdt-fee RECIPIENT`.
+
 ```sh
 npm install --save-dev tron-mock-node
 ```
@@ -170,7 +172,7 @@ Everything else gets HTTP 501 with a text that says what is missing. The mock ne
 ## Limits
 
 - **It runs no contracts.** To test your own contract use [`tronbox/tre`](https://hub.docker.com/r/tronbox/tre), a private chain in Docker, or [`@metamask/java-tron-up`](https://www.npmjs.com/package/@metamask/java-tron-up), which installs a real java-tron for tests.
-- USDT energy is the mainnet value of 24 December 2026: 64,285 for a recipient with USDT, 130,285 for one without, 8,624 for a revert. The network can change this. The mock does not. The contract owner pays no part of it.
+- USDT energy is the mainnet value of 24 December 2026, checked again on 26 December: 64,285 for a recipient with USDT, 130,285 for one without, 8,624 for a revert. The network can change this. The mock does not. The contract owner pays no part of it.
 - Used energy and bandwidth do not come back with time. Use `reset()`.
 - For `OUT_OF_ENERGY` the text in `resMessage` and `energy_penalty_total` are approximate, because the mock does not know which instruction ran out.
 - Block signatures, and the signatures of `addTransfer`, are zeros. Signatures of your own transactions are checked.
@@ -199,6 +201,6 @@ npm run test:live      # compares again with the live nodes, read-only
 
 ## Who makes this
 
-[Tronergy](https://tronergy.io?utm_source=github&utm_medium=repository&utm_campaign=tron-mock-node), a service that rents TRON energy. You do not need us for tests: the mock never calls our servers, and its energy is free and made up. Renting helps only on mainnet, when you send USDT often and have no staked TRX. If you send rarely, or your account already has enough energy, it does not. To see what one real transfer costs, use [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee).
+[Tronergy](https://tronergy.io?utm_source=github&utm_medium=repository&utm_campaign=tron-mock-node), a service that rents TRON energy. You do not need us for tests: the mock never calls our servers, and its energy is free and made up. On mainnet, energy for one transfer is sold as 65,000 or 131,000. Renting helps only there, when you send USDT often and have no staked TRX. If you send rarely, or your account already has enough energy, it does not. To see what one real transfer costs, use [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee).
 
 This is not an official TRON or Tether project. MIT licence.
