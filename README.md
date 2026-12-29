@@ -1,5 +1,7 @@
 # tron-mock-node: test TRON payment code without a testnet
 
+English | [Русский](https://github.com/Tronergy/tron-mock-node/blob/main/README.ru.md)
+
 Your code sends USDT on TRON. What does it do when the broadcast times out, but the node took the transaction? When the transaction is accepted and never mined? When TronGrid answers 429, or the transfer ends with `OUT_OF_ENERGY`?
 
 Nile and Shasta cannot give you these cases when a test needs them, and they need a faucet. This mock TRON node can. It runs on your machine, answers the HTTP calls that USDT and TRX payments need, and works with TronWeb, tronpy and any other HTTP client. No API key, no faucet, no Docker.
